@@ -1,0 +1,51 @@
+{% extends 'main/admin_base.html' %}
+{% block title %}सूचना{% endblock %}
+{% block page_title %}📢 सूचना व्यवस्थापन{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>सर्व सूचना ({{ notices|length }})</h2>
+  <a href="{% url 'admin_notice_add' %}" class="btn btn-primary">➕ नवीन सूचना</a>
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+  <table>
+    <thead>
+      <tr>
+        <th>सूचना शीर्षक</th>
+        <th>तपशील</th>
+        <th>स्थिती</th>
+        <th>दिनांक</th>
+        <th>क्रिया</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for notice in notices %}
+      <tr>
+        <td><strong class="mr">{{ notice.title }}</strong></td>
+        <td style="color:#555;font-size:13px;">{{ notice.content|truncatechars:60|default:"—" }}</td>
+        <td>
+          {% if notice.is_active %}
+          <span class="badge badge-replied">सक्रिय</span>
+          {% else %}
+          <span class="badge badge-closed">बंद</span>
+          {% endif %}
+        </td>
+        <td style="color:#888;font-size:13px;">{{ notice.created_at|date:"d M Y" }}</td>
+        <td>
+          <a href="{% url 'admin_notice_delete' notice.pk %}" class="btn btn-danger btn-sm"
+             onclick="return confirm('ही सूचना हटवायची आहे का?')">🗑️ हटवा</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5" style="text-align:center;padding:40px;color:#888;">
+          अद्याप कोणतीही सूचना नाही.<br>
+          <a href="{% url 'admin_notice_add' %}" class="btn btn-primary" style="margin-top:14px;">➕ पहिली सूचना जोडा</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

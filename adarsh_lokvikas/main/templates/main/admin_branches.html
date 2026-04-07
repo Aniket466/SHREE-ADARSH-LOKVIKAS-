@@ -1,0 +1,59 @@
+{% extends 'main/admin_base.html' %}
+{% block title %}शाखा{% endblock %}
+{% block page_title %}🏦 शाखा व्यवस्थापन{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>सर्व शाखा ({{ branches|length }})</h2>
+  <a href="{% url 'admin_branch_add' %}" class="btn btn-primary">➕ नवीन शाखा जोडा</a>
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+  <table>
+    <thead>
+      <tr>
+        <th>शाखेचे नाव</th>
+        <th>पत्ता</th>
+        <th>फोन</th>
+        <th>मुख्य शाखा?</th>
+        <th>स्थिती</th>
+        <th>क्रिया</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for branch in branches %}
+      <tr>
+        <td>
+          <strong class="mr">{{ branch.name }}</strong>
+          {% if branch.name_en %}<p style="font-size:12px;color:#888;">{{ branch.name_en }}</p>{% endif %}
+        </td>
+        <td style="max-width:220px;font-size:13px;color:#555;">{{ branch.address }}</td>
+        <td><a href="tel:{{ branch.phone }}" style="color:#E30613;font-weight:600;">{{ branch.phone }}</a></td>
+        <td>{% if branch.is_main %}<span class="badge" style="background:#fef0c7;color:#92400e;">⭐ मुख्य</span>{% else %}—{% endif %}</td>
+        <td>
+          {% if branch.is_active %}
+          <span class="badge badge-replied">सक्रिय</span>
+          {% else %}
+          <span class="badge badge-closed">बंद</span>
+          {% endif %}
+        </td>
+        <td>
+          <div style="display:flex;gap:8px;">
+            <a href="{% url 'admin_branch_edit' branch.pk %}" class="btn btn-outline btn-sm">✏️ संपादित</a>
+            <a href="{% url 'admin_branch_delete' branch.pk %}" class="btn btn-danger btn-sm"
+               onclick="return confirm('ही शाखा हटवायची आहे का?')">🗑️</a>
+          </div>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6" style="text-align:center;padding:40px;color:#888;">
+          अद्याप कोणतीही शाखा जोडलेली नाही.<br>
+          <a href="{% url 'admin_branch_add' %}" class="btn btn-primary" style="margin-top:14px;">➕ पहिली शाखा जोडा</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

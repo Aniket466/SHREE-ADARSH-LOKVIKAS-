@@ -1,0 +1,54 @@
+{% extends 'main/base.html' %}
+{% block title %}सेवा - श्री आदर्श लोकविकास{% endblock %}
+{% block extra_css %}
+.service-icon{font-size:42px;margin-bottom:18px;display:block;transition:transform .4s;}
+.glass-card:hover .service-icon{transform:scale(1.15) rotate(8deg);}
+h2.section-title:after{content:'';position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);width:80px;height:3px;background:linear-gradient(to right,var(--yellow),var(--purple));border-radius:3px;}
+h2.section-title{position:relative;}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="section-inner">
+    <h2 class="section-title mr">आकर्षक कर्ज योजना</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:20px;">
+      {% for scheme in loan_schemes %}
+      <div class="glass-card">
+        <span class="service-icon">{{ scheme.icon }}</span>
+        <h3 class="mr" style="color:var(--purple-dark);margin-bottom:12px;">{{ scheme.name }}</h3>
+        <p style="color:#555;">{{ scheme.description }}</p>
+        {% if scheme.interest_rate %}
+        <p style="margin-top:10px;color:var(--purple);font-weight:600;">व्याज: {{ scheme.interest_rate }}</p>
+        {% endif %}
+        {% if scheme.min_amount %}
+        <p style="font-size:13px;color:#777;margin-top:5px;">किमान: ₹{{ scheme.min_amount }}</p>
+        {% endif %}
+      </div>
+      {% empty %}
+      <div class="glass-card"><span class="service-icon">🏦</span><h3 class="mr" style="color:var(--purple-dark);">मुदत ठेव तारण कर्ज</h3><p>आपल्या मुदत ठेवीवर आकर्षक व्याजदराने तात्काळ कर्ज उपलब्ध</p></div>
+      <div class="glass-card"><span class="service-icon">🏠</span><h3 class="mr" style="color:var(--purple-dark);">स्थावर मालमत्ता तारण कर्ज</h3><p>घर, प्लॉट किंवा मालमत्तेवर विश्वासार्ह कर्ज सुविधा</p></div>
+      <div class="glass-card"><span class="service-icon">💍</span><h3 class="mr" style="color:var(--purple-dark);">सोने-चांदी तारण कर्ज</h3><p>सोने-चांदी जडतेवर कमी व्याजदरात त्वरित कर्ज</p></div>
+      <div class="glass-card"><span class="service-icon">⚡</span><h3 class="mr" style="color:var(--purple-dark);">गरजवंताना तात्काळ कर्ज</h3><p>आपत्कालीन गरजांसाठी वेगवान आणि सोपी कर्ज प्रक्रिया</p></div>
+      {% endfor %}
+    </div>
+
+    <h2 class="section-title mr" style="margin-top:80px;">ठेव योजना</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:20px;">
+      {% for scheme in deposit_schemes %}
+      <div class="glass-card">
+        <span class="service-icon">{{ scheme.icon }}</span>
+        <h3 class="mr" style="color:var(--purple-dark);margin-bottom:12px;">{{ scheme.name }}</h3>
+        <p style="color:#555;">{{ scheme.description }}</p>
+        {% if scheme.interest_rate %}
+        <p style="margin-top:10px;color:var(--purple);font-weight:600;">व्याज: {{ scheme.interest_rate }}</p>
+        {% endif %}
+      </div>
+      {% empty %}
+      <div class="glass-card"><span class="service-icon">💰</span><h3 class="mr" style="color:var(--purple-dark);">बचत ठेव योजना</h3><p>दररोज बचत करा आणि उत्तम व्याज मिळवा</p></div>
+      <div class="glass-card"><span class="service-icon">📅</span><h3 class="mr" style="color:var(--purple-dark);">मुदत ठेव योजना</h3><p>निश्चित मुदतीसाठी उच्च व्याजदर</p></div>
+      <div class="glass-card"><span class="service-icon">🌟</span><h3 class="mr" style="color:var(--purple-dark);">श्री आदर्श संचय ठेव योजना</h3><p>दीर्घकालीन गुंतवणुकीसाठी विशेष योजना</p></div>
+      <div class="glass-card"><span class="service-icon">🌳</span><h3 class="mr" style="color:var(--purple-dark);">श्री आदर्श कल्पवृक्ष ठेव योजना</h3><p>आपल्या स्वप्नांसाठी कल्पवृक्षासारखी योजना</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

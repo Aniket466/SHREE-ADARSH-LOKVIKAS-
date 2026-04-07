@@ -1,0 +1,66 @@
+{% extends 'bank/base.html' %}
+{% block title %}शाखा - श्री आदर्श लोकविकास{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="section-inner">
+    <div style="text-align:center;">
+      <span class="section-tag">आमच्या शाखा</span>
+      <h2 class="section-title mr">शाखा – छत्रपती संभाजीनगर परिसरात</h2>
+      <p class="mr" style="max-width:700px;margin:0 auto 40px;font-size:1.1rem;color:#555;">आपल्या सोयीसाठी शाखा उपलब्ध. जवळची शाखा निवडा आणि सेवेचा लाभ घ्या.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
+      {% for branch in branches %}
+      <div class="glass-card" style="text-align:center;cursor:pointer;" onclick="openMap('{{ branch.map_query|default:branch.name }}')">
+        <div style="font-size:48px;margin-bottom:18px;">{{ branch.icon }}</div>
+        <h3 class="mr" style="color:var(--purple-dark);margin-bottom:10px;">{{ branch.name }}</h3>
+        {% if branch.label %}<p class="mr" style="color:#888;margin-bottom:8px;font-size:14px;">{{ branch.label }}</p>{% endif %}
+        <a href="tel:{{ branch.phone }}" style="color:var(--red);font-weight:700;font-size:18px;text-decoration:none;display:block;margin:14px 0;">📞 {{ branch.phone }}</a>
+        {% if branch.address %}<p style="font-size:13px;color:#777;">{{ branch.address }}</p>{% endif %}
+        {% if branch.map_query %}
+        <div style="margin-top:14px;padding:8px;background:rgba(123,45,155,.08);border-radius:10px;font-size:13px;color:var(--purple);">🗺 नकाशावर पहा</div>
+        {% endif %}
+      </div>
+      {% empty %}
+      <div class="glass-card" style="text-align:center;grid-column:1/-1;max-width:500px;margin:0 auto;">
+        <p class="mr" style="font-size:1.2rem;color:#666;">शाखेची माहिती लवकरच उपलब्ध होईल.</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- App section -->
+    <div class="glass-card" style="margin-top:50px;text-align:center;">
+      <div style="font-size:44px;margin-bottom:16px;">📱</div>
+      <h3 class="mr" style="color:var(--purple-dark);margin-bottom:12px;">संस्थेचा मोबाईल अॅप</h3>
+      <p class="mr" style="color:#555;max-width:500px;margin:0 auto 20px;">आता घरबसल्या सर्व सेवा — खाते पहा, व्यवहार करा</p>
+      <div style="background:#f0e0ff;width:120px;height:120px;margin:0 auto;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:60px;border:2px dashed #7B2D9B;">📲</div>
+      <p style="font-size:13px;color:#777;margin-top:12px;">QR Code स्कॅन करा</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function openMap(query) {
+  window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query), '_blank');
+}
+</script>
+{% endblock %}
+
+
+def contact(request):
+    ctx = get_context()
+    ctx['branches'] = Branch.objects.filter(is_active=True)  # ← add this
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, '✅ आपला संदेश यशस्वीरित्या पाठवला गेला! आम्ही लवकरच संपर्क करू.')
+            return redirect('contact')
+        else:
+            ctx['form'] = form
+    else:
+        ctx['form'] = ContactForm()
+    return render(request, 'bank/contact.html', ctx)

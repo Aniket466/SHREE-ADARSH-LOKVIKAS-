@@ -1,0 +1,86 @@
+{% extends 'bank/base.html' %}
+{% block title %}श्री आदर्श लोकविकास | Shree Adarsh Lokvikas{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section style="background:linear-gradient(135deg,#7B2D9B 0%,#9b3abf 100%);padding:110px 20px 90px;text-align:center;position:relative;overflow:hidden;z-index:2;">
+  <div style="max-width:860px;margin:0 auto;position:relative;z-index:2;">
+    <h2 class="mr" style="font-size:clamp(2.3rem,6vw,3.6rem);color:white;line-height:1.2;margin-bottom:15px;">{{ settings.hero_title|linebreaksbr }}</h2>
+    <p style="color:rgba(255,255,255,.92);font-size:1.25rem;margin-bottom:45px;">{{ settings.hero_subtitle }}</p>
+    <a href="{% url 'schemes' %}" style="background:var(--yellow);color:#4a1564;padding:17px 40px;border-radius:9999px;font-weight:700;text-decoration:none;margin:8px;display:inline-block;">सर्व योजना पहा</a>
+    <a href="{% url 'contact' %}" style="background:white;color:#7B2D9B;padding:17px 40px;border-radius:9999px;font-weight:700;text-decoration:none;margin:8px;display:inline-block;">संपर्क करा</a>
+  </div>
+</section>
+
+<!-- STATS -->
+{% if stats %}
+<section class="section" style="padding:50px 20px;">
+  <div class="section-inner">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;">
+      {% for stat in stats %}
+      <div class="glass-card" style="text-align:center;padding:28px 20px;">
+        <div style="font-size:40px;margin-bottom:8px;">{{ stat.icon }}</div>
+        <div style="font-size:2rem;font-weight:700;color:var(--purple-dark);">{{ stat.number }}</div>
+        <div class="mr" style="color:#666;font-size:15px;">{{ stat.label }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- SERVICES PREVIEW -->
+{% if services %}
+<section class="section">
+  <div class="section-inner">
+    <div style="text-align:center;"><span class="section-tag">आमच्या सेवा</span></div>
+    <h2 class="section-title mr">आकर्षक कर्ज व ठेव योजना</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
+      {% for service in services %}
+      <div class="glass-card">
+        <div style="font-size:42px;margin-bottom:16px;">{{ service.icon }}</div>
+        <h3 class="mr" style="color:var(--purple-dark);margin-bottom:10px;">{{ service.title }}</h3>
+        <p style="color:#555;line-height:1.7;">{{ service.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:30px;">
+      <a href="{% url 'services' %}" style="background:var(--purple);color:white;padding:14px 36px;border-radius:9999px;font-weight:600;text-decoration:none;">सर्व सेवा पहा →</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ANNOUNCEMENTS -->
+{% if announcements %}
+<section class="section" style="background:rgba(123,45,155,.04);">
+  <div class="section-inner">
+    <div style="text-align:center;"><span class="section-tag">ताज्या बातम्या</span></div>
+    <h2 class="section-title mr">घोषणा व बातम्या</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;">
+      {% for ann in announcements %}
+      <div class="glass-card">
+        {% if ann.image %}<img src="{{ ann.image.url }}" style="width:100%;border-radius:12px;margin-bottom:16px;max-height:180px;object-fit:cover;" alt="{{ ann.title }}">{% endif %}
+        <h3 class="mr" style="color:var(--purple-dark);margin-bottom:10px;">{{ ann.title }}</h3>
+        <p style="color:#555;line-height:1.7;">{{ ann.content|truncatewords:30 }}</p>
+        <p style="font-size:12px;color:#999;margin-top:12px;">{{ ann.created_at|date:"d M Y" }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ABOUT SNIPPET -->
+<section class="section">
+  <div class="section-inner">
+    <div class="glass-card" style="max-width:900px;margin:0 auto;text-align:center;">
+      <h2 class="mr" style="color:var(--purple-dark);font-size:1.8rem;margin-bottom:20px;">"विना सहकार, नाही उद्धार"</h2>
+      <p class="mr" style="font-size:1.1rem;line-height:1.9;color:#444;margin-bottom:25px;">{{ settings.about_text|truncatewords:50 }}</p>
+      <a href="{% url 'about' %}" style="background:var(--purple);color:white;padding:14px 36px;border-radius:9999px;font-weight:600;text-decoration:none;">अधिक वाचा →</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends 'main/admin_base.html' %}
+{% block title %}चौकशी{% endblock %}
+{% block page_title %}📨 चौकशी व्यवस्थापन{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>सर्व चौकशी ({{ enquiries|length }})</h2>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a href="{% url 'admin_enquiries' %}" class="btn btn-sm {% if not status_filter %}btn-primary{% else %}btn-outline{% endif %}">सर्व</a>
+    <a href="?status=new" class="btn btn-sm {% if status_filter == 'new' %}btn-primary{% else %}btn-outline{% endif %}">नवीन</a>
+    <a href="?status=read" class="btn btn-sm {% if status_filter == 'read' %}btn-primary{% else %}btn-outline{% endif %}">वाचले</a>
+    <a href="?status=replied" class="btn btn-sm {% if status_filter == 'replied' %}btn-primary{% else %}btn-outline{% endif %}">उत्तर दिले</a>
+    <a href="?status=closed" class="btn btn-sm {% if status_filter == 'closed' %}btn-primary{% else %}btn-outline{% endif %}">बंद</a>
+  </div>
+</div>
+
+{% for enq in enquiries %}
+<div class="card" style="margin-bottom:16px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;">
+    <div style="flex:1;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap;">
+        <h3 style="font-size:17px;color:#4a1564;">{{ enq.name }}</h3>
+        <a href="tel:{{ enq.mobile }}" style="color:#E30613;font-weight:700;font-size:16px;text-decoration:none;">📞 {{ enq.mobile }}</a>
+        <span class="badge badge-{{ enq.status }}">{{ enq.get_status_display }}</span>
+        {% if enq.subject %}<span class="badge" style="background:#e0d0f0;color:#4a1564;">{{ enq.get_subject_display }}</span>{% endif %}
+      </div>
+      <p style="color:#444;line-height:1.6;margin-bottom:8px;">{{ enq.message }}</p>
+      <p style="font-size:12px;color:#888;">📅 {{ enq.created_at|date:"d M Y, H:i" }}</p>
+      {% if enq.admin_note %}
+      <div style="margin-top:10px;padding:10px 14px;background:#faf6ff;border-radius:8px;border-left:3px solid #7B2D9B;">
+        <p style="font-size:13px;color:#4a1564;"><strong>Admin नोट:</strong> {{ enq.admin_note }}</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Update Form -->
+    <div style="min-width:240px;">
+      <form method="POST" action="{% url 'admin_enquiry_update' enq.pk %}">
+        {% csrf_token %}
+        <div class="form-group" style="margin-bottom:10px;">
+          <label style="font-size:13px;">स्थिती बदला</label>
+          <select name="status" style="padding:8px 12px;border-radius:8px;border:2px solid #e0d0f0;">
+            <option value="new" {% if enq.status == 'new' %}selected{% endif %}>नवीन</option>
+            <option value="read" {% if enq.status == 'read' %}selected{% endif %}>वाचले</option>
+            <option value="replied" {% if enq.status == 'replied' %}selected{% endif %}>उत्तर दिले</option>
+            <option value="closed" {% if enq.status == 'closed' %}selected{% endif %}>बंद</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label style="font-size:13px;">Admin नोट</label>
+          <textarea name="admin_note" rows="2" style="padding:8px 12px;border-radius:8px;border:2px solid #e0d0f0;width:100%;font-family:'DM Sans',sans-serif;font-size:14px;">{{ enq.admin_note }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">💾 अद्यतन करा</button>
+      </form>
+      <a href="https://wa.me/91{{ enq.mobile }}" target="_blank"
+         class="btn btn-sm" style="background:#25D366;color:white;width:100%;justify-content:center;margin-top:8px;">
+        💬 WhatsApp वर उत्तर द्या
+      </a>
+    </div>
+  </div>
+</div>
+{% empty %}
+<div class="card" style="text-align:center;padding:50px;">
+  <div style="font-size:48px;margin-bottom:16px;">📭</div>
+  <p style="color:#888;font-size:16px;">कोणतीही चौकशी सापडली नाही</p>
+</div>
+{% endfor %}
+{% endblock %}

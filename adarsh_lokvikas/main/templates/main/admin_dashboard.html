@@ -1,0 +1,90 @@
+{% extends 'main/admin_base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}📊 डॅशबोर्ड{% endblock %}
+
+{% block content %}
+<!-- Stats -->
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="num">{{ total_enquiries }}</div>
+    <div class="label">एकूण चौकशी</div>
+  </div>
+  <div class="stat-card" style="border-top:4px solid #E30613;">
+    <div class="num" style="color:#E30613;">{{ new_enquiries }}</div>
+    <div class="label">नवीन चौकशी</div>
+  </div>
+  <div class="stat-card" style="border-top:4px solid #00A651;">
+    <div class="num" style="color:#00A651;">{{ total_schemes }}</div>
+    <div class="label">सक्रिय योजना</div>
+  </div>
+  <div class="stat-card" style="border-top:4px solid #F7C800;">
+    <div class="num" style="color:#F7941D;">{{ total_branches }}</div>
+    <div class="label">शाखा</div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:24px;flex-wrap:wrap;">
+  <!-- Recent Enquiries -->
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+      <h3 style="color:#4a1564;">📨 अलीकडील चौकशी</h3>
+      <a href="{% url 'admin_enquiries' %}" class="btn btn-outline btn-sm">सर्व पहा</a>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>नाव</th>
+          <th>मोबाईल</th>
+          <th>विषय</th>
+          <th>स्थिती</th>
+          <th>दिनांक</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for enq in recent_enquiries %}
+        <tr>
+          <td><strong>{{ enq.name }}</strong></td>
+          <td><a href="tel:{{ enq.mobile }}" style="color:#E30613;font-weight:600;">{{ enq.mobile }}</a></td>
+          <td>{{ enq.get_subject_display|default:"—" }}</td>
+          <td>
+            <span class="badge badge-{{ enq.status }}">{{ enq.get_status_display }}</span>
+          </td>
+          <td style="color:#888;font-size:13px;">{{ enq.created_at|date:"d M Y" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" style="text-align:center;color:#888;padding:30px;">अद्याप कोणतीही चौकशी नाही</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Active Notices -->
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+      <h3 style="color:#4a1564;">📢 सक्रिय सूचना</h3>
+      <a href="{% url 'admin_notice_add' %}" class="btn btn-primary btn-sm">+ नवीन</a>
+    </div>
+    {% for notice in notices %}
+    <div style="padding:12px;background:#faf6ff;border-radius:10px;margin-bottom:10px;border-left:3px solid #7B2D9B;">
+      <p style="font-size:14px;font-weight:500;">{{ notice.title }}</p>
+      <p style="font-size:12px;color:#888;margin-top:4px;">{{ notice.created_at|date:"d M Y" }}</p>
+    </div>
+    {% empty %}
+    <p style="color:#888;text-align:center;padding:20px;">कोणतीही सूचना नाही</p>
+    {% endfor %}
+    <a href="{% url 'admin_notices' %}" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin-top:12px;">सर्व सूचना</a>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="card" style="margin-top:0;">
+  <h3 style="color:#4a1564;margin-bottom:18px;">⚡ त्वरित क्रिया</h3>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;">
+    <a href="{% url 'admin_scheme_add' %}" class="btn btn-primary">➕ नवीन योजना</a>
+    <a href="{% url 'admin_branch_add' %}" class="btn btn-success">🏦 नवीन शाखा</a>
+    <a href="{% url 'admin_notice_add' %}" class="btn" style="background:#F7C800;color:#4a1564;">📢 नवीन सूचना</a>
+    <a href="{% url 'admin_enquiries' %}?status=new" class="btn" style="background:#E30613;color:white;">📨 नवीन चौकशी ({{ new_enquiries }})</a>
+    <a href="{% url 'admin_settings' %}" class="btn btn-outline">⚙️ सेटिंग्स</a>
+  </div>
+</div>
+{% endblock %}

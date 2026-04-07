@@ -1,0 +1,94 @@
+{% extends 'main/admin_base.html' %}
+{% block title %}{% if action == 'add' %}नवीन योजना{% else %}योजना संपादित{% endif %}{% endblock %}
+{% block page_title %}{% if action == 'add' %}➕ नवीन योजना जोडा{% else %}✏️ योजना संपादित करा{% endif %}{% endblock %}
+
+{% block content %}
+<div style="max-width:700px;">
+  <div class="card">
+    <form method="POST">
+      {% csrf_token %}
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+        <div class="form-group" style="grid-column:1/-1;">
+          <label>योजनेचे नाव *</label>
+          <input type="text" name="name" value="{{ scheme.name|default:'' }}" required
+                 placeholder="उदा: मुदत ठेव तारण कर्ज">
+        </div>
+
+        <div class="form-group">
+          <label>प्रकार *</label>
+          <select name="scheme_type" required>
+            <option value="loan" {% if scheme.scheme_type == 'loan' %}selected{% endif %}>🏦 कर्ज योजना</option>
+            <option value="deposit" {% if scheme.scheme_type == 'deposit' %}selected{% endif %}>💰 ठेव योजना</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>आयकॉन (Emoji) *</label>
+          <input type="text" name="icon" value="{{ scheme.icon|default:'🏦' }}" maxlength="5"
+                 placeholder="🏦" style="font-size:24px;">
+          <p style="font-size:12px;color:#888;margin-top:4px;">एक इमोजी टाइप करा</p>
+        </div>
+
+        <div class="form-group" style="grid-column:1/-1;">
+          <label>वर्णन *</label>
+          <textarea name="description" required placeholder="योजनेचे थोडक्यात वर्णन लिहा...">{{ scheme.description|default:'' }}</textarea>
+        </div>
+
+        <div class="form-group">
+          <label>व्याज दर</label>
+          <input type="text" name="interest_rate" value="{{ scheme.interest_rate|default:'' }}"
+                 placeholder="उदा: १०% प्रति वर्ष">
+        </div>
+
+        <div class="form-group">
+          <label>कालावधी</label>
+          <input type="text" name="duration" value="{{ scheme.duration|default:'' }}"
+                 placeholder="उदा: १२ ते ६० महिने">
+        </div>
+
+        <div class="form-group">
+          <label>किमान रक्कम (₹)</label>
+          <input type="number" name="min_amount" value="{{ scheme.min_amount|default:'' }}"
+                 placeholder="उदा: 5000" step="0.01">
+        </div>
+
+        <div class="form-group">
+          <label>कमाल रक्कम (₹)</label>
+          <input type="number" name="max_amount" value="{{ scheme.max_amount|default:'' }}"
+                 placeholder="उदा: 500000" step="0.01">
+        </div>
+
+        <div class="form-group">
+          <label>प्रदर्शन क्रम</label>
+          <input type="number" name="order" value="{{ scheme.order|default:'0' }}" min="0"
+                 placeholder="0">
+        </div>
+
+        <div style="display:flex;gap:20px;align-items:center;padding-top:10px;">
+          <label class="form-check">
+            <input type="checkbox" name="is_featured" {% if scheme.is_featured %}checked{% endif %}>
+            <span>⭐ विशेष योजना (Homepage वर दाखवा)</span>
+          </label>
+        </div>
+
+        {% if action == 'edit' %}
+        <div style="display:flex;gap:20px;align-items:center;">
+          <label class="form-check">
+            <input type="checkbox" name="is_active" {% if scheme.is_active %}checked{% endif %}>
+            <span>✅ सक्रिय</span>
+          </label>
+        </div>
+        {% endif %}
+      </div>
+
+      <div style="display:flex;gap:14px;margin-top:24px;">
+        <button type="submit" class="btn btn-primary">
+          {% if action == 'add' %}➕ योजना जोडा{% else %}💾 बदल जतन करा{% endif %}
+        </button>
+        <a href="{% url 'admin_schemes' %}" class="btn btn-outline">रद्द करा</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'main/admin_base.html' %}
+{% block title %}नवीन सूचना{% endblock %}
+{% block page_title %}📢 नवीन सूचना जोडा{% endblock %}
+
+{% block content %}
+<div style="max-width:600px;">
+  <div class="card">
+    <form method="POST">
+      {% csrf_token %}
+      <div class="form-group">
+        <label>सूचना शीर्षक *</label>
+        <input type="text" name="title" required
+               placeholder="उदा: 🎉 नवीन ठेव योजना सुरू — आजच अर्ज करा!">
+        <p style="font-size:12px;color:#888;margin-top:4px;">ही सूचना वेबसाइटच्या वरती marquee मध्ये दिसेल</p>
+      </div>
+      <div class="form-group">
+        <label>तपशील (ऐच्छिक)</label>
+        <textarea name="content" placeholder="अधिक माहिती (ऐच्छिक)..."></textarea>
+      </div>
+      <div style="display:flex;gap:14px;">
+        <button type="submit" class="btn btn-primary">📢 सूचना प्रकाशित करा</button>
+        <a href="{% url 'admin_notices' %}" class="btn btn-outline">रद्द करा</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

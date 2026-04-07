@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}श्री आदर्श लोकविकास{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi:ital@0;1&family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#7B2D9B;--purple-dark:#4a1564;--red:#E30613;--yellow:#F7C800;--text:#1a0a26;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);overflow-x:hidden;min-height:100vh;background:#FAF7FD;}
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2;pointer-events:none;}
+#mouse-glow{position:fixed;width:420px;height:420px;background:radial-gradient(circle,rgba(247,200,0,0.2)0%,transparent 70%);border-radius:50%;pointer-events:none;z-index:-1;transform:translate(-50%,-50%);transition:opacity .25s;opacity:0;}
+.notice-bar{background:var(--yellow);padding:10px 20px;text-align:center;font-weight:600;color:var(--purple-dark);font-size:14px;position:relative;z-index:10;}
+header{background:var(--purple-dark);position:sticky;top:0;z-index:1000;box-shadow:0 4px 20px rgba(0,0,0,.3);}
+.top-bar{background:#5f1a80;padding:8px 20px;font-size:13px;color:#fff;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.logo-wrap{display:flex;align-items:center;gap:12px;color:white;text-decoration:none;}
+.logo-circle{width:62px;height:62px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;border:5px solid var(--yellow);box-shadow:0 0 25px rgba(247,200,0,.6);}
+.glass-card{background:rgba(255,255,255,0.93);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.6);border-radius:24px;box-shadow:0 15px 55px rgba(123,45,155,.18);padding:32px;transition:all .45s cubic-bezier(.4,0,.2,1);}
+.glass-card:hover{transform:translateY(-12px) scale(1.02);box-shadow:0 25px 65px rgba(123,45,155,.28);}
+.section{padding:80px 20px;position:relative;z-index:2;}
+.section-inner{max-width:1280px;margin:0 auto;}
+h2.section-title{font-size:clamp(2rem,5vw,2.8rem);color:var(--purple-dark);text-align:center;margin-bottom:30px;font-family:'Playfair Display',serif;}
+nav a{color:white;text-decoration:none;font-weight:500;padding:8px 16px;transition:all .3s;}
+nav a:hover,nav a.active{color:var(--yellow);background:rgba(255,255,255,.1);border-radius:8px;}
+.floating-btn{position:fixed;bottom:30px;right:30px;background:var(--red);color:white;width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 12px 35px rgba(227,6,19,.45);z-index:9999;text-decoration:none;transition:transform .3s;}
+.floating-btn:hover{transform:scale(1.15);}
+.mr{font-family:'Tiro Devanagari Marathi',serif;line-height:1.85;}
+.section-tag{display:inline-block;background:rgba(123,45,155,.1);color:var(--purple);font-size:13px;font-weight:600;padding:6px 20px;border-radius:50px;margin-bottom:12px;}
+footer{background:#1a0a26;color:#aaa;padding:50px 20px;text-align:center;position:relative;z-index:2;}
+.messages{position:fixed;top:80px;right:20px;z-index:9999;max-width:350px;}
+.alert{padding:14px 20px;border-radius:12px;margin-bottom:10px;font-weight:500;box-shadow:0 8px 25px rgba(0,0,0,.15);animation:slideIn .3s ease;}
+.alert-success{background:#e8faf0;color:#0a6e34;border-left:4px solid #00A651;}
+.alert-error{background:#fde8e8;color:#9b0000;border-left:4px solid #E30613;}
+@keyframes slideIn{from{transform:translateX(100px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+{% block extra_css %}{% endblock %}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div id="mouse-glow"></div>
+
+{% if messages %}
+<div class="messages">
+  {% for message in messages %}
+    <div class="alert alert-{% if message.tags == 'error' %}error{% else %}success{% endif %}">{{ message }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="notice-bar">🎉 {{ settings.notice_text }}</div>
+
+<header>
+  <div class="top-bar">
+    <span>✉️ {{ settings.email }}</span>
+    <span>📞 {% for b in branches_phones %}{{ b }}{% if not forloop.last %} | {% endif %}{% endfor %}{{ settings.customer_service_phone }}</span>
+  </div>
+  <div style="max-width:1280px;margin:0 auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <a href="{% url 'index' %}" class="logo-wrap">
+      <div class="logo-circle">
+        <svg viewBox="0 0 100 100" width="54" height="54" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="50" fill="#7B2D9B"/>
+          <polygon points="50,8 59,26 50,22 41,26" fill="#F7941D"/>
+          <polygon points="73,19 73,37 65,31 63,22" fill="#00A651"/>
+          <polygon points="89,43 77,52 73,44 79,36" fill="#00AEEF"/>
+          <polygon points="83,72 69,67 71,59 79,55" fill="#EC008C"/>
+          <polygon points="59,89 53,75 59,71 67,75" fill="#F7C800"/>
+          <polygon points="31,87 35,73 43,75 41,84" fill="#9b2db8"/>
+          <polygon points="13,67 25,59 29,67 23,73" fill="#E30613"/>
+          <circle cx="50" cy="46" r="18" fill="#E30613"/>
+          <text x="50" y="53" text-anchor="middle" font-size="15" fill="white" font-weight="bold">श्री</text>
+          <rect x="34" y="72" width="32" height="11" rx="2" fill="white"/>
+          <text x="50" y="80" text-anchor="middle" font-size="6.5" fill="#333" font-weight="bold">AURANGABAD</text>
+        </svg>
+      </div>
+      <div>
+        <h1 style="font-size:19px;line-height:1;">श्री आदर्श लोकविकास</h1>
+        <p style="font-size:11px;color:var(--yellow);">नागरी सहकारी पतसंस्था मर्या.</p>
+      </div>
+    </a>
+    <nav style="display:flex;gap:18px;flex-wrap:wrap;">
+      <a href="{% url 'index' %}" {% if request.resolver_match.url_name == 'index' %}class="active"{% endif %}>मुख्यपान</a>
+      <a href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}class="active"{% endif %}>आमच्याबद्दल</a>
+      <a href="{% url 'services' %}" {% if request.resolver_match.url_name == 'services' %}class="active"{% endif %}>सेवा</a>
+      <a href="{% url 'schemes' %}" {% if request.resolver_match.url_name == 'schemes' %}class="active"{% endif %}>योजना</a>
+      <a href="{% url 'branches' %}" {% if request.resolver_match.url_name == 'branches' %}class="active"{% endif %}>शाखा</a>
+      <a href="{% url 'contact' %}" {% if request.resolver_match.url_name == 'contact' %}class="active"{% endif %}>संपर्क</a>
+    </nav>
+  </div>
+</header>
+
+{% block content %}{% endblock %}
+
+<a href="tel:{{ settings.customer_service_phone }}" class="floating-btn">📞</a>
+
+<footer>
+  © 2025 श्री आदर्श लोकविकास | छत्रपती संभाजीनगर (औरंगाबाद), महाराष्ट्र
+  &nbsp;|&nbsp; <a href="{% url 'admin_login' %}" style="color:#666;font-size:12px;">Admin</a>
+</footer>
+
+<script>
+const canvas=document.getElementById('bg-canvas'),ctx=canvas.getContext('2d'),mouseGlow=document.getElementById('mouse-glow');
+let width,height,particles=[];
+class Particle{constructor(){this.x=Math.random()*width;this.y=Math.random()*height;this.size=Math.random()*3+1;this.speedX=Math.random()*.5-.25;this.speedY=Math.random()*.5-.25;this.opacity=Math.random()*.6+.2;}update(){this.x+=this.speedX;this.y+=this.speedY;if(this.x<0||this.x>width)this.speedX*=-1;if(this.y<0||this.y>height)this.speedY*=-1;}draw(){ctx.fillStyle=`rgba(247,200,0,${this.opacity})`;ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill();}}
+function resize(){width=window.innerWidth;height=window.innerHeight;canvas.width=width;canvas.height=height;}
+function animate(){ctx.clearRect(0,0,width,height);ctx.strokeStyle='rgba(123,45,155,0.08)';ctx.lineWidth=1;for(let i=0;i<particles.length;i++){for(let j=i+1;j<particles.length;j++){const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<140){ctx.globalAlpha=(140-d)/140*.15;ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.stroke();}}}ctx.globalAlpha=1;particles.forEach(p=>{p.update();p.draw();});requestAnimationFrame(animate);}
+window.addEventListener('resize',()=>{resize();particles=[];for(let i=0;i<80;i++)particles.push(new Particle());});
+document.addEventListener('mousemove',e=>{mouseGlow.style.left=e.clientX+'px';mouseGlow.style.top=e.clientY+'px';mouseGlow.style.opacity='.7';});
+document.addEventListener('mouseleave',()=>mouseGlow.style.opacity='0');
+resize();for(let i=0;i<80;i++)particles.push(new Particle());animate();
+// Auto-dismiss alerts
+setTimeout(()=>{document.querySelectorAll('.alert').forEach(a=>a.style.opacity='0');},4000);
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

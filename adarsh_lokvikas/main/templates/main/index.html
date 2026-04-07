@@ -1,0 +1,95 @@
+{% extends 'main/base.html' %}
+{% block title %}श्री आदर्श लोकविकास | Shree Adarsh Lokvikas{% endblock %}
+{% block extra_css %}
+.hero{background:linear-gradient(135deg,#7B2D9B 0%,#9b3abf 100%);padding:110px 20px 90px;text-align:center;position:relative;z-index:2;}
+.stat-card{text-align:center;padding:28px;}
+.stat-num{font-size:2.5rem;font-weight:700;color:var(--purple);font-family:'Playfair Display',serif;}
+{% endblock %}
+{% block content %}
+
+{% if notices %}
+<div style="background:linear-gradient(90deg,#4a1564,#7B2D9B);color:white;padding:10px 20px;text-align:center;font-size:14px;position:relative;z-index:5;">
+  📢 {% for n in notices %}{{ n.title }}{% if not forloop.last %} &nbsp;|&nbsp; {% endif %}{% endfor %}
+</div>
+{% endif %}
+
+<section class="hero">
+  <div style="max-width:860px;margin:0 auto;">
+    <h2 class="mr" style="font-size:clamp(2.3rem,6vw,3.6rem);color:white;line-height:1.1;margin-bottom:15px;">
+      {{ settings.tagline }}
+    </h2>
+    <p style="color:rgba(255,255,255,0.92);font-size:1.3rem;">Shree Adarsh Lokvikas Nagari Sahakari Patsanstha Maryadit • Aurangabad</p>
+    <div style="margin-top:45px;">
+      <a href="{% url 'schemes' %}" style="background:var(--yellow);color:#4a1564;padding:17px 40px;border-radius:9999px;font-weight:700;text-decoration:none;margin:0 12px;display:inline-block;margin-bottom:12px;">सर्व योजना पहा</a>
+      <a href="{% url 'contact' %}" style="background:white;color:#7B2D9B;padding:17px 40px;border-radius:9999px;font-weight:700;text-decoration:none;margin:0 12px;display:inline-block;margin-bottom:12px;">संपर्क करा</a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="section" style="padding:50px 20px;">
+  <div class="section-inner">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;">
+      <div class="glass-card stat-card">
+        <div class="stat-num">2015</div>
+        <p class="mr" style="color:#666;">पासून कार्यरत</p>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-num">5+</div>
+        <p class="mr" style="color:#666;">शाखा</p>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-num">10000+</div>
+        <p class="mr" style="color:#666;">समाधानी सदस्य</p>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-num">₹100Cr+</div>
+        <p class="mr" style="color:#666;">ठेव व्यवस्थापन</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Schemes -->
+{% if featured_schemes %}
+<section class="section" style="padding-top:20px;">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:40px;">
+      <span class="section-tag">विशेष योजना</span>
+      <h2 class="section-title mr">आकर्षक योजना</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
+      {% for scheme in featured_schemes %}
+      <div class="glass-card" style="text-align:center;">
+        <div style="font-size:42px;margin-bottom:16px;">{{ scheme.icon }}</div>
+        <h3 class="mr" style="color:var(--purple-dark);margin-bottom:10px;">{{ scheme.name }}</h3>
+        <p style="color:#666;font-size:14px;">{{ scheme.description }}</p>
+        {% if scheme.interest_rate %}
+        <div style="margin-top:14px;background:rgba(123,45,155,.08);padding:8px 16px;border-radius:20px;display:inline-block;color:var(--purple);font-weight:600;">व्याज: {{ scheme.interest_rate }}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:30px;">
+      <a href="{% url 'schemes' %}" style="background:var(--purple);color:white;padding:14px 36px;border-radius:9999px;font-weight:600;text-decoration:none;">सर्व योजना पहा →</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Features -->
+<section class="section" style="background:rgba(74,21,100,.04);">
+  <div class="section-inner">
+    <h2 class="section-title mr">संस्थेची ठळक वैशिष्ट्ये</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
+      {% for feature in "IMPS/RTGS/NEFT,Mobile Banking,Core Banking,SMS सेवा,D.D. & Cheque,पारदर्शक व्यवस्थापन"|split:"," %}
+      <div class="glass-card" style="display:flex;align-items:center;gap:14px;padding:20px 24px;">
+        <span style="font-size:28px;">✅</span>
+        <span class="mr" style="font-weight:600;">{{ feature }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

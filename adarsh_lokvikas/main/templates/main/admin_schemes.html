@@ -1,0 +1,69 @@
+{% extends 'main/admin_base.html' %}
+{% block title %}योजना{% endblock %}
+{% block page_title %}📋 योजना व्यवस्थापन{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>सर्व योजना ({{ schemes|length }})</h2>
+  <a href="{% url 'admin_scheme_add' %}" class="btn btn-primary">➕ नवीन योजना जोडा</a>
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+  <table>
+    <thead>
+      <tr>
+        <th>क्रम</th>
+        <th>आयकॉन</th>
+        <th>योजनेचे नाव</th>
+        <th>प्रकार</th>
+        <th>व्याज दर</th>
+        <th>विशेष?</th>
+        <th>स्थिती</th>
+        <th>क्रिया</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for scheme in schemes %}
+      <tr>
+        <td style="color:#888;">{{ scheme.order }}</td>
+        <td style="font-size:24px;">{{ scheme.icon }}</td>
+        <td>
+          <strong class="mr">{{ scheme.name }}</strong>
+          <p style="font-size:12px;color:#888;margin-top:3px;">{{ scheme.description|truncatechars:50 }}</p>
+        </td>
+        <td>
+          {% if scheme.scheme_type == 'loan' %}
+          <span class="badge" style="background:#dbeafe;color:#1e40af;">🏦 कर्ज</span>
+          {% else %}
+          <span class="badge" style="background:#d1fae5;color:#065f46;">💰 ठेव</span>
+          {% endif %}
+        </td>
+        <td>{{ scheme.interest_rate|default:"—" }}</td>
+        <td>{% if scheme.is_featured %}⭐{% else %}—{% endif %}</td>
+        <td>
+          {% if scheme.is_active %}
+          <span class="badge badge-replied">सक्रिय</span>
+          {% else %}
+          <span class="badge badge-closed">बंद</span>
+          {% endif %}
+        </td>
+        <td>
+          <div style="display:flex;gap:8px;">
+            <a href="{% url 'admin_scheme_edit' scheme.pk %}" class="btn btn-outline btn-sm">✏️ संपादित</a>
+            <a href="{% url 'admin_scheme_delete' scheme.pk %}" class="btn btn-danger btn-sm"
+               onclick="return confirm('हे योजना हटवायचे आहे का?')">🗑️</a>
+          </div>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="8" style="text-align:center;padding:40px;color:#888;">
+          अद्याप कोणतीही योजना जोडलेली नाही.<br>
+          <a href="{% url 'admin_scheme_add' %}" class="btn btn-primary" style="margin-top:14px;">➕ पहिली योजना जोडा</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

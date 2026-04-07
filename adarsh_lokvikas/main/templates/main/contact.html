@@ -1,0 +1,129 @@
+{% extends 'main/base.html' %}
+{% block title %}संपर्क - श्री आदर्श लोकविकास{% endblock %}
+{% block extra_css %}
+.cf-group{margin-bottom:20px;}
+.cf-group label{display:block;margin-bottom:8px;font-weight:600;color:#555;}
+.cf-group input,.cf-group textarea,.cf-group select{width:100%;padding:14px 16px;border:2px solid #ddd;border-radius:12px;font-size:15px;transition:border-color .3s;font-family:'DM Sans',sans-serif;}
+.cf-group input:focus,.cf-group textarea:focus,.cf-group select:focus{border-color:var(--purple);outline:none;}
+.cf-group textarea{min-height:110px;resize:vertical;}
+.contact-row{display:flex;align-items:flex-start;gap:15px;margin-bottom:20px;}
+.contact-row .icon{font-size:24px;flex-shrink:0;margin-top:3px;}
+.contact-row .info{font-size:15.5px;line-height:1.7;color:#333;}
+.contact-row .info a{color:var(--red);font-weight:600;text-decoration:none;}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="section-inner">
+    <div style="text-align:center;">
+      <span class="section-tag">संपर्क करा</span>
+      <h2 class="section-title mr">आमच्याशी संपर्क साधा</h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:40px;margin-top:30px;">
+      
+      <div>
+        <div class="glass-card" style="margin-bottom:30px;">
+          <h3 class="mr" style="color:var(--purple-dark);margin-bottom:20px;">📍 मुख्य कार्यालय</h3>
+          <div class="contact-row">
+            <div class="icon">🏢</div>
+            <div class="info mr">{{ settings.address }}</div>
+          </div>
+          <div class="contact-row">
+            <div class="icon">📞</div>
+            <div class="info">
+              <strong>ग्राहक सेवा:</strong> <a href="tel:{{ settings.customer_service_phone }}">{{ settings.customer_service_phone }}</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="icon">✉️</div>
+            <div class="info"><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></div>
+          </div>
+        </div>
+        <div class="glass-card">
+          <h3 class="mr" style="color:var(--purple-dark);margin-bottom:20px;">🕒 कार्यालय वेळ</h3>
+          <div class="contact-row">
+            <div class="icon">📅</div>
+            <div class="info mr">{{ settings.office_hours }}<br><strong>रविवार:</strong> बंद</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <h3 class="mr" style="color:var(--purple-dark);margin-bottom:25px;">📝 चौकशी फॉर्म</h3>
+        <div class="cf-group">
+          <label class="mr">पूर्ण नाव *</label>
+          <input type="text" id="cf-name" placeholder="आपले पूर्ण नाव">
+        </div>
+        <div class="cf-group">
+          <label>मोबाईल नंबर *</label>
+          <input type="tel" id="cf-mobile" placeholder="९XXXXXXXXX" maxlength="10">
+        </div>
+        <div class="cf-group">
+          <label class="mr">विषय</label>
+          <select id="cf-subject">
+            <option value="">-- विषय निवडा --</option>
+            <option value="account">खाते उघडणे</option>
+            <option value="loan">कर्ज चौकशी</option>
+            <option value="scheme">योजना माहिती</option>
+            <option value="other">इतर</option>
+          </select>
+        </div>
+        <div class="cf-group">
+          <label class="mr">संदेश *</label>
+          <textarea id="cf-msg" placeholder="आपला संदेश येथे लिहा..."></textarea>
+        </div>
+        <button onclick="submitForm()" id="submit-btn" style="width:100%;padding:16px;background:var(--yellow);color:var(--purple-dark);border:none;border-radius:9999px;font-weight:700;font-size:16px;cursor:pointer;">
+          📨 पाठवा
+        </button>
+        <div id="formMsg" style="margin-top:15px;padding:12px;border-radius:12px;display:none;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script>
+function submitForm(){
+  const name=document.getElementById('cf-name').value.trim();
+  const mobile=document.getElementById('cf-mobile').value.trim();
+  const subject=document.getElementById('cf-subject').value;
+  const msg=document.getElementById('cf-msg').value.trim();
+  const msgBox=document.getElementById('formMsg');
+  const btn=document.getElementById('submit-btn');
+
+  function showMsg(text,ok){
+    msgBox.style.display='block';
+    msgBox.style.background=ok?'#e8faf0':'#fde8e8';
+    msgBox.style.color=ok?'#0a6e34':'#9b0000';
+    msgBox.textContent=text;
+  }
+
+  if(name.length<2){showMsg('कृपया आपले नाव लिहा.',false);return;}
+  if(!/^[6-9]\d{9}$/.test(mobile)){showMsg('कृपया वैध १० अंकी मोबाईल नंबर लिहा.',false);return;}
+  if(msg.length<5){showMsg('कृपया आपला संदेश लिहा.',false);return;}
+
+  btn.disabled=true;btn.textContent='पाठवत आहे...';
+
+  fetch('{% url "contact" %}',{
+    method:'POST',
+    headers:{'Content-Type':'application/x-www-form-urlencoded','X-CSRFToken':'{{ csrf_token }}'},
+    body:`name=${encodeURIComponent(name)}&mobile=${encodeURIComponent(mobile)}&subject=${encodeURIComponent(subject)}&message=${encodeURIComponent(msg)}`
+  }).then(r=>r.json()).then(data=>{
+    if(data.success){
+      showMsg(data.message,true);
+      document.getElementById('cf-name').value='';
+      document.getElementById('cf-mobile').value='';
+      document.getElementById('cf-msg').value='';
+      document.getElementById('cf-subject').selectedIndex=0;
+    } else {
+      showMsg(data.errors.join(' '),false);
+    }
+    btn.disabled=false;btn.textContent='📨 पाठवा';
+    setTimeout(()=>{msgBox.style.display='none';},8000);
+  }).catch(()=>{
+    showMsg('काही त्रुटी आली. पुन्हा प्रयत्न करा.',false);
+    btn.disabled=false;btn.textContent='📨 पाठवा';
+  });
+}
+</script>
+{% endblock %}

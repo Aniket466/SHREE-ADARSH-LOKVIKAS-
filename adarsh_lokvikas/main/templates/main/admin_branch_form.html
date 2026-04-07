@@ -1,0 +1,57 @@
+{% extends 'main/admin_base.html' %}
+{% block title %}{% if action == 'add' %}नवीन शाखा{% else %}शाखा संपादित{% endif %}{% endblock %}
+{% block page_title %}{% if action == 'add' %}➕ नवीन शाखा जोडा{% else %}✏️ शाखा संपादित करा{% endif %}{% endblock %}
+
+{% block content %}
+<div style="max-width:600px;">
+  <div class="card">
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label>शाखेचे नाव (मराठी) *</label>
+        <input type="text" name="name" value="{{ branch.name|default:'' }}" required
+               placeholder="उदा: विष्णुनगर">
+      </div>
+
+      <div class="form-group">
+        <label>Branch Name (English)</label>
+        <input type="text" name="name_en" value="{{ branch.name_en|default:'' }}"
+               placeholder="e.g. Vishnunagar">
+      </div>
+
+      <div class="form-group">
+        <label>पत्ता *</label>
+        <textarea name="address" required
+                  placeholder="पूर्ण पत्ता लिहा...">{{ branch.address|default:'' }}</textarea>
+      </div>
+
+      <div class="form-group">
+        <label>फोन नंबर *</label>
+        <input type="text" name="phone" value="{{ branch.phone|default:'' }}" required
+               placeholder="उदा: 9403044947" maxlength="15">
+      </div>
+
+      <div style="display:flex;gap:24px;margin-bottom:20px;">
+        <label class="form-check">
+          <input type="checkbox" name="is_main" {% if branch.is_main %}checked{% endif %}>
+          <span>⭐ मुख्य शाखा</span>
+        </label>
+        {% if action == 'edit' %}
+        <label class="form-check">
+          <input type="checkbox" name="is_active" {% if branch.is_active %}checked{% endif %}>
+          <span>✅ सक्रिय</span>
+        </label>
+        {% endif %}
+      </div>
+
+      <div style="display:flex;gap:14px;">
+        <button type="submit" class="btn btn-primary">
+          {% if action == 'add' %}➕ शाखा जोडा{% else %}💾 बदल जतन करा{% endif %}
+        </button>
+        <a href="{% url 'admin_branches' %}" class="btn btn-outline">रद्द करा</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

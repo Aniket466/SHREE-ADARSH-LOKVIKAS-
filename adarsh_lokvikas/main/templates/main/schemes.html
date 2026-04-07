@@ -1,0 +1,57 @@
+{% extends 'main/base.html' %}
+{% block title %}योजना - श्री आदर्श लोकविकास{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="section-inner">
+    <div style="text-align:center;">
+      <span class="section-tag">सर्व योजना</span>
+      <h2 class="section-title mr">योजना व सेवा</h2>
+      <p class="mr" style="max-width:600px;margin:0 auto 40px;color:#555;">आपल्या आर्थिक गरजांसाठी विविध योजना उपलब्ध आहेत.</p>
+    </div>
+
+    <!-- Loan Schemes -->
+    <h3 class="mr" style="color:var(--purple-dark);font-size:1.6rem;margin-bottom:20px;border-left:4px solid var(--yellow);padding-left:16px;">🏦 कर्ज योजना</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:50px;">
+      {% for scheme in schemes %}
+      {% if scheme.scheme_type == 'loan' %}
+      <div class="glass-card">
+        <div style="font-size:36px;margin-bottom:14px;">{{ scheme.icon }}</div>
+        <h4 class="mr" style="color:var(--purple-dark);margin-bottom:10px;font-size:1.1rem;">{{ scheme.name }}</h4>
+        <p style="color:#555;font-size:14px;margin-bottom:12px;">{{ scheme.description }}</p>
+        {% if scheme.interest_rate %}<span style="background:rgba(123,45,155,.1);color:var(--purple);padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600;">📊 {{ scheme.interest_rate }}</span>{% endif %}
+        {% if scheme.duration %}<p style="font-size:13px;color:#777;margin-top:8px;">⏱ {{ scheme.duration }}</p>{% endif %}
+        {% if scheme.min_amount or scheme.max_amount %}
+        <p style="font-size:13px;color:#777;margin-top:4px;">
+          {% if scheme.min_amount %}किमान: ₹{{ scheme.min_amount }}{% endif %}
+          {% if scheme.max_amount %} | कमाल: ₹{{ scheme.max_amount }}{% endif %}
+        </p>
+        {% endif %}
+      </div>
+      {% endif %}
+      {% empty %}
+      <p class="mr" style="color:#777;">योजना उपलब्ध नाहीत.</p>
+      {% endfor %}
+    </div>
+
+    <!-- Deposit Schemes -->
+    <h3 class="mr" style="color:var(--purple-dark);font-size:1.6rem;margin-bottom:20px;border-left:4px solid var(--red);padding-left:16px;">💰 ठेव योजना</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
+      {% for scheme in schemes %}
+      {% if scheme.scheme_type == 'deposit' %}
+      <div class="glass-card">
+        <div style="font-size:36px;margin-bottom:14px;">{{ scheme.icon }}</div>
+        <h4 class="mr" style="color:var(--purple-dark);margin-bottom:10px;font-size:1.1rem;">{{ scheme.name }}</h4>
+        <p style="color:#555;font-size:14px;margin-bottom:12px;">{{ scheme.description }}</p>
+        {% if scheme.interest_rate %}<span style="background:rgba(227,6,19,.08);color:var(--red);padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600;">📊 {{ scheme.interest_rate }}</span>{% endif %}
+        {% if scheme.duration %}<p style="font-size:13px;color:#777;margin-top:8px;">⏱ {{ scheme.duration }}</p>{% endif %}
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <div style="margin-top:50px;text-align:center;">
+      <a href="{% url 'contact' %}" style="background:var(--yellow);color:var(--purple-dark);padding:16px 40px;border-radius:9999px;font-weight:700;text-decoration:none;font-size:1.1rem;">अधिक माहितीसाठी संपर्क करा 📞</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

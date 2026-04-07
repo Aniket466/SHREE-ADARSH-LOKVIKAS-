@@ -1,0 +1,66 @@
+{% extends 'main/admin_base.html' %}
+{% block title %}सेटिंग्स{% endblock %}
+{% block page_title %}⚙️ साइट सेटिंग्स{% endblock %}
+
+{% block content %}
+<div style="max-width:700px;">
+  <div class="card">
+    <p style="color:#6b5b7b;margin-bottom:24px;font-size:14px;">
+      ⚠️ येथे केलेले बदल वेबसाइटवर लगेच दिसतात.
+    </p>
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label>📢 नोटीस बार मजकूर</label>
+        <input type="text" name="notice_text" value="{{ site_settings.notice_text }}"
+               placeholder="वेबसाइटच्या वरती दिसणारा मजकूर">
+        <p style="font-size:12px;color:#888;margin-top:4px;">वेबसाइटच्या शीर्षस्थानी पिवळ्या पट्टीत दिसतो</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+        <div class="form-group">
+          <label>📞 ग्राहक सेवा फोन</label>
+          <input type="text" name="customer_service_phone" value="{{ site_settings.customer_service_phone }}"
+                 placeholder="9404036354">
+        </div>
+        <div class="form-group">
+          <label>✉️ ईमेल</label>
+          <input type="email" name="email" value="{{ site_settings.email }}"
+                 placeholder="email@example.com">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>🏢 मुख्य पत्ता</label>
+        <textarea name="address" rows="2">{{ site_settings.address }}</textarea>
+      </div>
+
+      <div class="form-group">
+        <label>🕒 कार्यालय वेळ</label>
+        <input type="text" name="office_hours" value="{{ site_settings.office_hours }}"
+               placeholder="सोमवार ते शनिवार: सकाळी ९:३० ते संध्याकाळी ५:३०">
+      </div>
+
+      <div class="form-group">
+        <label>💬 Homepage टॅगलाईन</label>
+        <input type="text" name="tagline" value="{{ site_settings.tagline }}"
+               placeholder="प्रत्येक घरासाठी, घरातील प्रत्येकासाठी...">
+      </div>
+
+      <button type="submit" class="btn btn-primary">💾 सेटिंग्स जतन करा</button>
+    </form>
+  </div>
+
+  <!-- Password Change reminder -->
+  <div class="card" style="background:#fef0c7;border:1px solid #F7C800;">
+    <h3 style="color:#92400e;margin-bottom:12px;">🔒 Admin Password बदला</h3>
+    <p style="font-size:14px;color:#78350f;">
+      Django admin वरून password बदलण्यासाठी:<br>
+      <a href="/django-admin/auth/user/" target="_blank" style="color:#7B2D9B;font-weight:600;">
+        /django-admin/auth/user/ → वापरकर्ता निवडा → Password बदला
+      </a>
+    </p>
+  </div>
+</div>
+{% endblock %}

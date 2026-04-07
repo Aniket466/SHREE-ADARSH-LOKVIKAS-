@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Admin Panel{% endblock %} — श्री आदर्श लोकविकास</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#7B2D9B;--purple-dark:#4a1564;--red:#E30613;--yellow:#F7C800;--bg:#F4F0F8;--text:#1a0a26;--muted:#6b5b7b;--sidebar-w:260px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;}
+.sidebar{width:var(--sidebar-w);background:linear-gradient(160deg,#4a1564,#7B2D9B);min-height:100vh;position:fixed;top:0;left:0;z-index:100;display:flex;flex-direction:column;box-shadow:4px 0 20px rgba(0,0,0,.2);}
+.sidebar-logo{padding:28px 20px;border-bottom:1px solid rgba(255,255,255,.15);text-align:center;}
+.sidebar-logo h2{color:white;font-size:17px;margin-top:10px;}
+.sidebar-logo p{color:rgba(255,255,255,.6);font-size:11px;}
+.sidebar-nav{padding:20px 12px;flex:1;}
+.sidebar-nav a{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.8);text-decoration:none;padding:12px 16px;border-radius:12px;margin-bottom:4px;font-size:14.5px;font-weight:500;transition:all .25s;}
+.sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(255,255,255,.18);color:white;}
+.sidebar-nav .nav-icon{font-size:18px;width:24px;text-align:center;}
+.sidebar-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,.15);}
+.sidebar-footer a{color:rgba(255,255,255,.5);font-size:13px;text-decoration:none;}
+.sidebar-footer a:hover{color:white;}
+.main{margin-left:var(--sidebar-w);flex:1;min-height:100vh;display:flex;flex-direction:column;}
+.topbar{background:white;padding:16px 30px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8e0f0;box-shadow:0 2px 10px rgba(123,45,155,.06);}
+.topbar h1{font-size:20px;color:var(--purple-dark);}
+.topbar .user{font-size:13px;color:var(--muted);}
+.content{padding:30px;flex:1;}
+.page-header{margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+.page-header h2{font-size:1.6rem;color:var(--purple-dark);}
+.btn{padding:11px 22px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;border:none;transition:all .25s;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary{background:var(--purple);color:white;}
+.btn-primary:hover{background:#5f1a80;}
+.btn-success{background:#00A651;color:white;}
+.btn-danger{background:var(--red);color:white;}
+.btn-danger:hover{background:#b3040f;}
+.btn-sm{padding:7px 14px;font-size:13px;}
+.btn-outline{background:transparent;border:2px solid var(--purple);color:var(--purple);}
+.btn-outline:hover{background:var(--purple);color:white;}
+.card{background:white;border-radius:16px;box-shadow:0 4px 20px rgba(123,45,155,.08);padding:24px;margin-bottom:24px;}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-bottom:28px;}
+.stat-card{background:white;border-radius:16px;padding:22px;box-shadow:0 4px 20px rgba(123,45,155,.08);text-align:center;}
+.stat-card .num{font-size:2.2rem;font-weight:700;color:var(--purple);}
+.stat-card .label{font-size:13px;color:var(--muted);margin-top:4px;}
+table{width:100%;border-collapse:collapse;}
+th{background:#f0e8f8;color:var(--purple-dark);padding:12px 14px;text-align:left;font-weight:600;font-size:14px;}
+td{padding:12px 14px;border-bottom:1px solid #f0e8f8;font-size:14px;vertical-align:middle;}
+tr:hover td{background:#faf6ff;}
+.badge{padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;}
+.badge-new{background:#fef0c7;color:#92400e;}
+.badge-read{background:#dbeafe;color:#1e40af;}
+.badge-replied{background:#d1fae5;color:#065f46;}
+.badge-closed{background:#f3f4f6;color:#6b7280;}
+.form-group{margin-bottom:20px;}
+.form-group label{display:block;margin-bottom:7px;font-weight:600;color:var(--muted);font-size:14px;}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:12px 14px;border:2px solid #e0d0f0;border-radius:10px;font-size:15px;font-family:'DM Sans',sans-serif;transition:border-color .25s;}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--purple);outline:none;}
+.form-group textarea{min-height:100px;resize:vertical;}
+.form-check{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+.form-check input{width:18px;height:18px;accent-color:var(--purple);}
+.alert-bar{padding:14px 20px;border-radius:12px;margin-bottom:20px;font-weight:500;}
+.alert-bar.success{background:#d1fae5;color:#065f46;}
+.alert-bar.error{background:#fee2e2;color:#991b1b;}
+.mr{font-family:'Tiro Devanagari Marathi',serif;}
+@media(max-width:768px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div style="width:52px;height:52px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;border:3px solid var(--yellow);">
+      <svg viewBox="0 0 100 100" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="50" fill="#7B2D9B"/>
+        <text x="50" y="57" text-anchor="middle" font-size="22" fill="white" font-weight="bold">श्री</text>
+      </svg>
+    </div>
+    <h2>श्री आदर्श</h2>
+    <p>Admin Panel</p>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="{% url 'admin_dashboard' %}" {% if request.resolver_match.url_name == 'admin_dashboard' %}class="active"{% endif %}>
+      <span class="nav-icon">📊</span> डॅशबोर्ड
+    </a>
+    <a href="{% url 'admin_schemes' %}" {% if 'scheme' in request.resolver_match.url_name %}class="active"{% endif %}>
+      <span class="nav-icon">📋</span> योजना
+    </a>
+    <a href="{% url 'admin_branches' %}" {% if 'branch' in request.resolver_match.url_name %}class="active"{% endif %}>
+      <span class="nav-icon">🏦</span> शाखा
+    </a>
+    <a href="{% url 'admin_enquiries' %}" {% if 'enquir' in request.resolver_match.url_name %}class="active"{% endif %}>
+      <span class="nav-icon">📨</span> चौकशी
+    </a>
+    <a href="{% url 'admin_notices' %}" {% if 'notice' in request.resolver_match.url_name %}class="active"{% endif %}>
+      <span class="nav-icon">📢</span> सूचना
+    </a>
+    <a href="{% url 'admin_settings' %}" {% if 'settings' in request.resolver_match.url_name %}class="active"{% endif %}>
+      <span class="nav-icon">⚙️</span> सेटिंग्स
+    </a>
+    <hr style="border:none;border-top:1px solid rgba(255,255,255,.15);margin:10px 0;">
+    <a href="{% url 'index' %}" target="_blank">
+      <span class="nav-icon">🌐</span> वेबसाइट पहा
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="{% url 'admin_logout' %}">🚪 लॉगआउट ({{ request.user.username }})</a>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <h1>{% block page_title %}Admin{% endblock %}</h1>
+    <span class="user">👤 {{ request.user.get_full_name|default:request.user.username }}</span>
+  </div>
+  <div class="content">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert-bar {% if message.tags == 'error' %}error{% else %}success{% endif %}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </div>
+</main>
+</body>
+</html>

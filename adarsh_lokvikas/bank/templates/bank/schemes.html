@@ -1,0 +1,42 @@
+{% extends 'bank/base.html' %}
+{% block title %}योजना - श्री आदर्श लोकविकास{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="section-inner">
+    <div style="text-align:center;"><span class="section-tag">विशेष योजना</span></div>
+    <h2 class="section-title mr">सर्व योजना</h2>
+
+    {% if schemes %}
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;">
+      {% for scheme in schemes %}
+      <div class="glass-card" style="{% if scheme.highlight %}border:2px solid var(--yellow);{% endif %}position:relative;">
+        {% if scheme.highlight %}
+        <div style="position:absolute;top:-12px;right:20px;background:var(--yellow);color:#4a1564;font-size:12px;font-weight:700;padding:4px 14px;border-radius:20px;">⭐ विशेष</div>
+        {% endif %}
+        <div style="font-size:44px;margin-bottom:14px;">{{ scheme.icon }}</div>
+        <h3 class="mr" style="color:var(--purple-dark);margin-bottom:12px;font-size:1.2rem;">{{ scheme.title }}</h3>
+        <p style="color:#555;line-height:1.7;margin-bottom:16px;">{{ scheme.description }}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          {% if scheme.interest_rate %}
+          <span style="background:rgba(123,45,155,.1);color:var(--purple);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;">💹 {{ scheme.interest_rate }}</span>
+          {% endif %}
+          {% if scheme.duration %}
+          <span style="background:rgba(227,6,19,.08);color:var(--red);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;">⏱ {{ scheme.duration }}</span>
+          {% endif %}
+          {% if scheme.min_amount %}
+          <span style="background:rgba(247,200,0,.2);color:#7a5c00;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;">💰 किमान: {{ scheme.min_amount }}</span>
+          {% endif %}
+        </div>
+        <a href="{% url 'contact' %}" style="display:block;margin-top:18px;text-align:center;background:var(--purple);color:white;padding:12px;border-radius:12px;font-weight:600;text-decoration:none;">अधिक माहितीसाठी संपर्क करा</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="glass-card" style="text-align:center;max-width:500px;margin:0 auto;">
+      <p class="mr" style="font-size:1.2rem;color:#666;">योजना लवकरच उपलब्ध होतील.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
